@@ -1,0 +1,49 @@
+package com.ats.model;
+
+import org.springframework.data.annotation.Id;
+import org.springframework.data.mongodb.core.mapping.Document;
+import java.util.List;
+
+@Document(collection = "applications")
+public class Application {
+    @Id
+    private String id;
+    private String candidateId;
+    private String jobId;
+    private String resumeText;
+    private List<String> skills;
+    private double cgpa;
+    private String education;
+    private double matchScore;
+    private boolean shortlisted;
+
+    public Application() {}
+
+    // Getters and Setters
+    public String getId() { return id; }
+    public void setId(String id) { this.id = id; }
+    
+    public String getCandidateId() { return candidateId; }
+    public void setCandidateId(String candidateId) { this.candidateId = candidateId; }
+    
+    public String getJobId() { return jobId; }
+    public void setJobId(String jobId) { this.jobId = jobId; }
+    
+    public String getResumeText() { return resumeText; }
+    public void setResumeText(String resumeText) { this.resumeText = resumeText; }
+    
+    public List<String> getSkills() { return skills; }
+    public void setSkills(List<String> skills) { this.skills = skills; }
+    
+    public double getCgpa() { return cgpa; }
+    public void setCgpa(double cgpa) { this.cgpa = cgpa; }
+    
+    public String getEducation() { return education; }
+    public void setEducation(String education) { this.education = education; }
+    
+    public double getMatchScore() { return matchScore; }
+    public void setMatchScore(double matchScore) { this.matchScore = matchScore; }
+    
+    public boolean isShortlisted() { return shortlisted; }
+    public void setShortlisted(boolean shortlisted) { this.shortlisted = shortlisted; }
+}
