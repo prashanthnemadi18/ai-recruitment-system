@@ -1,4 +1,4 @@
-import { createContext, useContext, useState, ReactNode } from 'react'
+import { createContext, useContext, useState, useEffect, ReactNode } from 'react'
 
 interface User {
   id: string
@@ -19,6 +19,21 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined)
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null)
 
+  // Restore user session on mount
+  useEffect(() => {
+    const token = localStorage.getItem('token')
+    const savedUser = localStorage.getItem('user')
+    if (token && savedUser) {
+      try {
+        setUser(JSON.parse(savedUser))
+      } catch (e) {
+        console.error('Failed to restore user session:', e)
+        localStorage.removeItem('token')
+        localStorage.removeItem('user')
+      }
+    }
+  })
+
   const login = async (email: string, password: string) => {
     const response = await fetch('http://localhost:8081/api/auth/login', {
       method: 'POST',
@@ -28,6 +43,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const data = await response.json()
     setUser(data.user)
     localStorage.setItem('token', data.token)
+    localStorage.setItem('user', JSON.stringify(data.user))
   }
 
   const register = async (name: string, email: string, password: string, role: string) => {
@@ -39,11 +55,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const data = await response.json()
     setUser(data.user)
     localStorage.setItem('token', data.token)
+    localStorage.setItem('user', JSON.stringify(data.user))
   }
 
   const logout = () => {
     setUser(null)
     localStorage.removeItem('token')
+    localStorage.removeItem('user')
     window.location.href = '/login'
   }
 

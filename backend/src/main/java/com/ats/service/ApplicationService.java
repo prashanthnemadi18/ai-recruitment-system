@@ -1,15 +1,16 @@
 package com.ats.service;
 
 import com.ats.model.Application;
+import com.ats.model.Job;
+import com.ats.model.User;
 import com.ats.repository.ApplicationRepository;
-import org.apache.pdfbox.pdmodel.PDDocument;
-import org.apache.pdfbox.text.PDFTextStripper;
+import com.ats.repository.JobRepository;
+import com.ats.repository.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestTemplate;
-import org.springframework.web.multipart.MultipartFile;
 
-import java.io.IOException;
+import java.time.LocalDateTime;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
@@ -21,58 +22,90 @@ public class ApplicationService {
     @Autowired
     private ApplicationRepository applicationRepository;
 
+    @Autowired
+    private JobRepository jobRepository;
+
+    @Autowired
+    private UserRepository userRepository;
+
     private final RestTemplate restTemplate = new RestTemplate();
     private static final String AI_SERVICE_URL = "http://localhost:5000/api/analyze";
 
-    public Application submitApplication(MultipartFile resume, String skills, 
-                                        double cgpa, String education, 
-                                        String jobId, String candidateId) {
+    public Application submitApplication(String jobId, String candidateId, 
+                                        String skills, double cgpa, String education) {
         try {
-            // Extract text from PDF
-            String resumeText = extractTextFromPDF(resume);
+            System.out.println("=== ApplicationService.submitApplication ===");
+            System.out.println("JobId: " + jobId);
+            System.out.println("CandidateId: " + candidateId);
+            System.out.println("Skills: " + skills);
             
-            // Call AI service for match score
-            double matchScore = getMatchScore(resumeText, jobId);
+            // Get job and user details
+            Job job = jobRepository.findById(jobId).orElseThrow(() -> {
+                System.err.println("Job not found with ID: " + jobId);
+                return new RuntimeException("Job not found with ID: " + jobId);
+            });
+            System.out.println("Found job: " + job.getTitle());
+            
+            User candidate = userRepository.findById(candidateId).orElseThrow(() -> {
+                System.err.println("User not found with ID: " + candidateId);
+                return new RuntimeException("User not found with ID: " + candidateId);
+            });
+            System.out.println("Found candidate: " + candidate.getName());
+            
+            // Calculate match score (simplified - can be enhanced with AI)
+            double matchScore = calculateMatchScore(skills, job.getRequiredSkills());
+            System.out.println("Calculated match score: " + matchScore);
             
             Application application = new Application();
             application.setCandidateId(candidateId);
+            application.setCandidateName(candidate.getName());
+            application.setCandidateEmail(candidate.getEmail());
             application.setJobId(jobId);
-            application.setResumeText(resumeText);
+            application.setJobTitle(job.getTitle());
+            application.setResumeText(candidate.getAbout() != null ? candidate.getAbout() : "");
             application.setSkills(Arrays.asList(skills.split(",")));
             application.setCgpa(cgpa);
             application.setEducation(education);
             application.setMatchScore(matchScore);
             application.setShortlisted(false);
+            application.setStatus("PENDING");
+            application.setAppliedDate(LocalDateTime.now());
             
-            return applicationRepository.save(application);
+            Application saved = applicationRepository.save(application);
+            System.out.println("Application saved with ID: " + saved.getId());
+            
+            return saved;
         } catch (Exception e) {
-            throw new RuntimeException("Failed to process application", e);
+            System.err.println("Error in submitApplication: " + e.getMessage());
+            e.printStackTrace();
+            throw new RuntimeException("Failed to process application: " + e.getMessage(), e);
         }
     }
 
-    private String extractTextFromPDF(MultipartFile file) throws IOException {
-        PDDocument document = PDDocument.load(file.getInputStream());
-        PDFTextStripper stripper = new PDFTextStripper();
-        String text = stripper.getText(document);
-        document.close();
-        return text;
-    }
-
-    private double getMatchScore(String resumeText, String jobId) {
-        try {
-            Map<String, String> request = new HashMap<>();
-            request.put("resumeText", resumeText);
-            request.put("jobId", jobId);
-            
-            Map<String, Object> response = restTemplate.postForObject(
-                AI_SERVICE_URL, request, Map.class
-            );
-            
-            return (double) response.get("matchScore");
-        } catch (Exception e) {
-            // Fallback if AI service is unavailable
-            return 0.0;
+    private double calculateMatchScore(String candidateSkills, List<String> requiredSkills) {
+        if (requiredSkills == null || requiredSkills.isEmpty()) {
+            return 50.0; // Default score if no required skills
         }
+
+        List<String> candidateSkillsList = Arrays.asList(
+            candidateSkills.toLowerCase().split(",")
+        );
+        
+        int matchCount = 0;
+        for (String requiredSkill : requiredSkills) {
+            String skillLower = requiredSkill.toLowerCase().trim();
+            for (String candidateSkill : candidateSkillsList) {
+                if (candidateSkill.trim().contains(skillLower) || 
+                    skillLower.contains(candidateSkill.trim())) {
+                    matchCount++;
+                    break;
+                }
+            }
+        }
+        
+        // Calculate percentage match
+        double score = ((double) matchCount / requiredSkills.size()) * 100;
+        return Math.round(score * 10.0) / 10.0; // Round to 1 decimal place
     }
 
     public List<Application> getAllApplications() {

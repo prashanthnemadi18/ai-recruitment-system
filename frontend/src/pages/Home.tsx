@@ -1,255 +1,326 @@
+import { motion } from 'framer-motion'
 import { Link } from 'react-router-dom'
-import { useEffect, useState } from 'react'
+import { ModernNavbar } from '../components'
+import { 
+  FaRobot, 
+  FaBolt, 
+  FaChartLine, 
+  FaUsers, 
+  FaStar, 
+  FaCheckCircle,
+  FaLightbulb,
+  FaBrain
+} from 'react-icons/fa'
 
 export default function Home() {
-  const [scrollY, setScrollY] = useState(0)
-
-  useEffect(() => {
-    const handleScroll = () => setScrollY(window.scrollY)
-    window.addEventListener('scroll', handleScroll)
-    return () => window.removeEventListener('scroll', handleScroll)
-  }, [])
-
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 text-white overflow-hidden">
-      {/* Animated Background Particles */}
-      <div className="particles fixed inset-0 pointer-events-none">
-        {[...Array(20)].map((_, i) => (
-          <div
-            key={i}
-            className="particle"
-            style={{
-              left: `${Math.random() * 100}%`,
-              width: `${Math.random() * 4 + 2}px`,
-              height: `${Math.random() * 4 + 2}px`,
-              animationDelay: `${Math.random() * 20}s`,
-              animationDuration: `${Math.random() * 10 + 15}s`,
-            }}
-          />
-        ))}
+    <div className="min-h-screen bg-gradient-to-br from-ai-dark-50 via-white to-ai-blue-50 relative overflow-hidden">
+      {/* Animated Background Elements */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+        <motion.div 
+          className="absolute top-20 left-10 w-72 h-72 bg-ai-blue-200 rounded-full mix-blend-multiply filter blur-xl opacity-20"
+          animate={{
+            x: [0, 50, 0],
+            y: [0, -30, 0],
+            scale: [1, 1.1, 1]
+          }}
+          transition={{
+            duration: 8,
+            repeat: Infinity,
+            ease: "easeInOut"
+          }}
+        />
+        <motion.div 
+          className="absolute top-40 right-10 w-72 h-72 bg-ai-purple-200 rounded-full mix-blend-multiply filter blur-xl opacity-20"
+          animate={{
+            x: [0, -40, 0],
+            y: [0, 40, 0],
+            scale: [1, 1.2, 1]
+          }}
+          transition={{
+            duration: 10,
+            repeat: Infinity,
+            ease: "easeInOut",
+            delay: 1
+          }}
+        />
+        <motion.div 
+          className="absolute -bottom-8 left-1/2 w-72 h-72 bg-ai-teal-200 rounded-full mix-blend-multiply filter blur-xl opacity-20"
+          animate={{
+            x: [0, 30, 0],
+            y: [0, -50, 0],
+            scale: [1, 1.15, 1]
+          }}
+          transition={{
+            duration: 12,
+            repeat: Infinity,
+            ease: "easeInOut",
+            delay: 2
+          }}
+        />
       </div>
 
-      {/* Navigation */}
-      <nav className="fixed top-0 w-full z-50 glass-dark">
-        <div className="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
-          <div className="flex items-center space-x-2">
-            <div className="w-10 h-10 bg-gradient-to-br from-purple-500 to-pink-500 rounded-lg flex items-center justify-center">
-              <span className="text-2xl font-bold">AI</span>
-            </div>
-            <span className="text-2xl font-bold bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
-              SmartHire
-            </span>
-          </div>
-          <div className="flex space-x-4">
-            <Link
-              to="/login"
-              className="px-6 py-2 rounded-full glass hover:bg-white/20 transition-all duration-300"
-            >
-              Login
-            </Link>
-            <Link
-              to="/register"
-              className="px-6 py-2 rounded-full bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 transition-all duration-300 glow-hover"
-            >
-              Get Started
-            </Link>
-          </div>
-        </div>
-      </nav>
+      {/* Modern Navigation */}
+      <ModernNavbar />
 
       {/* Hero Section */}
-      <section className="relative min-h-screen flex items-center justify-center px-6 pt-20">
-        <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-12 items-center">
-          {/* Left Content */}
-          <div className="space-y-8 fade-in">
-            <div className="inline-block px-4 py-2 rounded-full glass text-sm">
-              🚀 AI-Powered Recruitment Platform
-            </div>
-            <h1 className="text-6xl md:text-7xl font-bold leading-tight">
-              Hire Smarter with{' '}
-              <span className="bg-gradient-to-r from-purple-400 via-pink-400 to-blue-400 bg-clip-text text-transparent">
-                AI Intelligence
-              </span>
-            </h1>
-            <p className="text-xl text-gray-300">
-              Transform your recruitment process with cutting-edge AI technology. 
-              Match candidates to jobs with unprecedented accuracy using NLP and machine learning.
-            </p>
-            <div className="flex space-x-4">
-              <Link
-                to="/register"
-                className="px-8 py-4 rounded-full bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 transition-all duration-300 glow-hover font-semibold text-lg"
+      <div className="relative container mx-auto px-6 py-20">
+        <div className="text-center max-w-5xl mx-auto">
+          <motion.div 
+            className="inline-flex items-center gap-2 mb-6 px-6 py-3 bg-gradient-to-r from-ai-blue-100 to-ai-purple-100 rounded-full text-ai-blue-700 font-medium text-sm"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+          >
+            <FaRobot className="animate-pulse" />
+            <span>AI-Powered Recruitment Platform</span>
+            <FaStar className="text-ai-yellow-400" />
+          </motion.div>
+          
+          <motion.h1 
+            className="text-5xl md:text-7xl font-extrabold text-ai-dark-900 mb-6 leading-tight"
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.2 }}
+          >
+            Hire Smarter with
+            <span className="block bg-gradient-to-r from-ai-blue-600 via-ai-purple-600 to-ai-teal-600 bg-clip-text text-transparent animate-gradient-x">
+              AI Intelligence
+            </span>
+          </motion.h1>
+          
+          <motion.p 
+            className="text-xl md:text-2xl text-ai-dark-600 mb-12 max-w-3xl mx-auto leading-relaxed"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.8, delay: 0.4 }}
+          >
+            Transform your recruitment process with intelligent resume analysis, 
+            automated candidate matching, and data-driven hiring decisions
+          </motion.p>
+          
+          <motion.div 
+            className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-16"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.6 }}
+          >
+            <Link to="/register">
+              <motion.button
+                className="group px-8 py-4 bg-gradient-to-r from-ai-blue-500 to-ai-purple-600 text-white rounded-xl hover:shadow-2xl font-semibold text-lg flex items-center space-x-2"
+                whileHover={{ scale: 1.05, y: -3 }}
+                whileTap={{ scale: 0.95 }}
               >
-                Start Free Trial
-              </Link>
-              <button className="px-8 py-4 rounded-full glass hover:bg-white/20 transition-all duration-300 font-semibold text-lg">
-                Watch Demo
-              </button>
-            </div>
-            
-            {/* Stats */}
-            <div className="grid grid-cols-3 gap-6 pt-8">
-              <div className="text-center">
-                <div className="text-4xl font-bold bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
-                  95%
-                </div>
-                <div className="text-sm text-gray-400">Match Accuracy</div>
-              </div>
-              <div className="text-center">
-                <div className="text-4xl font-bold bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent">
-                  10x
-                </div>
-                <div className="text-sm text-gray-400">Faster Hiring</div>
-              </div>
-              <div className="text-center">
-                <div className="text-4xl font-bold bg-gradient-to-r from-pink-400 to-red-400 bg-clip-text text-transparent">
-                  50K+
-                </div>
-                <div className="text-sm text-gray-400">Candidates</div>
-              </div>
-            </div>
-          </div>
-
-          {/* Right Content - 3D Illustration */}
-          <div className="relative float-animation">
-            <div className="relative z-10">
-              <div className="w-full h-96 rounded-3xl glass p-8 glow">
-                <div className="space-y-4">
-                  {/* AI Analysis Visualization */}
-                  <div className="flex items-center space-x-3 p-4 rounded-xl bg-white/10">
-                    <div className="w-12 h-12 rounded-full bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center pulse-animation">
-                      <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-                      </svg>
-                    </div>
-                    <div className="flex-1">
-                      <div className="text-sm text-gray-300">Resume Analysis</div>
-                      <div className="w-full bg-white/20 rounded-full h-2 mt-1">
-                        <div className="bg-gradient-to-r from-purple-500 to-pink-500 h-2 rounded-full" style={{ width: '85%' }}></div>
-                      </div>
-                    </div>
-                    <div className="text-2xl font-bold">85%</div>
-                  </div>
-
-                  <div className="flex items-center space-x-3 p-4 rounded-xl bg-white/10">
-                    <div className="w-12 h-12 rounded-full bg-gradient-to-br from-blue-500 to-cyan-500 flex items-center justify-center pulse-animation" style={{ animationDelay: '0.5s' }}>
-                      <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
-                      </svg>
-                    </div>
-                    <div className="flex-1">
-                      <div className="text-sm text-gray-300">Skills Matching</div>
-                      <div className="w-full bg-white/20 rounded-full h-2 mt-1">
-                        <div className="bg-gradient-to-r from-blue-500 to-cyan-500 h-2 rounded-full" style={{ width: '92%' }}></div>
-                      </div>
-                    </div>
-                    <div className="text-2xl font-bold">92%</div>
-                  </div>
-
-                  <div className="flex items-center space-x-3 p-4 rounded-xl bg-white/10">
-                    <div className="w-12 h-12 rounded-full bg-gradient-to-br from-pink-500 to-red-500 flex items-center justify-center pulse-animation" style={{ animationDelay: '1s' }}>
-                      <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
-                      </svg>
-                    </div>
-                    <div className="flex-1">
-                      <div className="text-sm text-gray-300">AI Recommendation</div>
-                      <div className="w-full bg-white/20 rounded-full h-2 mt-1">
-                        <div className="bg-gradient-to-r from-pink-500 to-red-500 h-2 rounded-full" style={{ width: '78%' }}></div>
-                      </div>
-                    </div>
-                    <div className="text-2xl font-bold">78%</div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            
-            {/* Floating Elements */}
-            <div className="absolute -top-10 -right-10 w-32 h-32 bg-purple-500/30 rounded-full blur-3xl"></div>
-            <div className="absolute -bottom-10 -left-10 w-40 h-40 bg-pink-500/30 rounded-full blur-3xl"></div>
-          </div>
-        </div>
-      </section>
-
-      {/* Features Section */}
-      <section className="py-20 px-6 relative">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-16">
-            <h2 className="text-5xl font-bold mb-4">
-              Powered by <span className="bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">Advanced AI</span>
-            </h2>
-            <p className="text-xl text-gray-400">Experience the future of recruitment technology</p>
-          </div>
-
-          <div className="grid md:grid-cols-3 gap-8">
-            {/* Feature 1 */}
-            <div className="p-8 rounded-2xl glass hover:bg-white/10 transition-all duration-300 glow-hover scale-in">
-              <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center mb-6">
-                <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
-                </svg>
-              </div>
-              <h3 className="text-2xl font-bold mb-3">NLP Resume Analysis</h3>
-              <p className="text-gray-400">
-                Advanced natural language processing extracts key skills, experience, and qualifications from resumes automatically.
-              </p>
-            </div>
-
-            {/* Feature 2 */}
-            <div className="p-8 rounded-2xl glass hover:bg-white/10 transition-all duration-300 glow-hover scale-in" style={{ animationDelay: '0.2s' }}>
-              <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-blue-500 to-cyan-500 flex items-center justify-center mb-6">
-                <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
-                </svg>
-              </div>
-              <h3 className="text-2xl font-bold mb-3">Smart Matching</h3>
-              <p className="text-gray-400">
-                TF-IDF and cosine similarity algorithms provide accurate candidate-job matching scores in real-time.
-              </p>
-            </div>
-
-            {/* Feature 3 */}
-            <div className="p-8 rounded-2xl glass hover:bg-white/10 transition-all duration-300 glow-hover scale-in" style={{ animationDelay: '0.4s' }}>
-              <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-pink-500 to-red-500 flex items-center justify-center mb-6">
-                <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
-                </svg>
-              </div>
-              <h3 className="text-2xl font-bold mb-3">Automated Ranking</h3>
-              <p className="text-gray-400">
-                Candidates are automatically ranked based on AI-calculated match scores, saving hours of manual review.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* CTA Section */}
-      <section className="py-20 px-6">
-        <div className="max-w-4xl mx-auto text-center">
-          <div className="p-12 rounded-3xl glass glow">
-            <h2 className="text-5xl font-bold mb-6">
-              Ready to Transform Your Hiring?
-            </h2>
-            <p className="text-xl text-gray-300 mb-8">
-              Join thousands of companies using AI to find the perfect candidates faster.
-            </p>
-            <Link
-              to="/register"
-              className="inline-block px-12 py-4 rounded-full bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 transition-all duration-300 glow-hover font-semibold text-lg"
-            >
-              Get Started Free
+                <span>Get Started Now</span>
+                <motion.span 
+                  className="group-hover:translate-x-1 transition-transform duration-300"
+                  whileHover={{ x: 5 }}
+                >
+                  →
+                </motion.span>
+              </motion.button>
             </Link>
-          </div>
+            <Link to="/login">
+              <motion.button
+                className="px-8 py-4 border-2 border-ai-blue-500 text-ai-blue-600 rounded-xl hover:bg-ai-blue-50 font-semibold text-lg"
+                whileHover={{ scale: 1.05, y: -3 }}
+                whileTap={{ scale: 0.95 }}
+              >
+                Sign In
+              </motion.button>
+            </Link>
+          </motion.div>
+
+          {/* Animated Stats */}
+          <motion.div 
+            className="mt-16 grid grid-cols-1 md:grid-cols-3 gap-8 max-w-2xl mx-auto"
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.8 }}
+          >
+            <motion.div 
+              className="text-center p-6 bg-white/50 backdrop-blur-sm rounded-2xl border border-ai-dark-100"
+              whileHover={{ y: -10, boxShadow: "0 20px 25px -5px rgba(0, 0, 0, 0.1)" }}
+              transition={{ type: "spring", stiffness: 300 }}
+            >
+              <motion.div 
+                className="text-4xl font-bold text-ai-blue-600 mb-2"
+                animate={{ scale: [1, 1.1, 1] }}
+                transition={{ duration: 2, repeat: Infinity }}
+              >
+                95%
+              </motion.div>
+              <div className="text-ai-dark-600 text-sm font-medium">AI Accuracy</div>
+            </motion.div>
+            
+            <motion.div 
+              className="text-center p-6 bg-white/50 backdrop-blur-sm rounded-2xl border border-ai-dark-100"
+              whileHover={{ y: -10, boxShadow: "0 20px 25px -5px rgba(0, 0, 0, 0.1)" }}
+              transition={{ type: "spring", stiffness: 300, delay: 0.1 }}
+            >
+              <motion.div 
+                className="text-4xl font-bold text-ai-purple-600 mb-2"
+                animate={{ scale: [1, 1.1, 1] }}
+                transition={{ duration: 2, repeat: Infinity, delay: 0.5 }}
+              >
+                10x
+              </motion.div>
+              <div className="text-ai-dark-600 text-sm font-medium">Faster Hiring</div>
+            </motion.div>
+            
+            <motion.div 
+              className="text-center p-6 bg-white/50 backdrop-blur-sm rounded-2xl border border-ai-dark-100"
+              whileHover={{ y: -10, boxShadow: "0 20px 25px -5px rgba(0, 0, 0, 0.1)" }}
+              transition={{ type: "spring", stiffness: 300, delay: 0.2 }}
+            >
+              <motion.div 
+                className="text-4xl font-bold text-ai-teal-600 mb-2"
+                animate={{ scale: [1, 1.1, 1] }}
+                transition={{ duration: 2, repeat: Infinity, delay: 1 }}
+              >
+                24/7
+              </motion.div>
+              <div className="text-ai-dark-600 text-sm font-medium">AI Available</div>
+            </motion.div>
+          </motion.div>
         </div>
-      </section>
+
+        {/* Features Grid */}
+        <motion.div 
+          className="mt-24 grid md:grid-cols-3 gap-8 max-w-6xl mx-auto"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.8, delay: 1 }}
+        >
+          <motion.div 
+            className="group bg-white/70 backdrop-blur-sm p-8 rounded-2xl shadow-lg border border-ai-dark-100 h-full"
+            whileHover={{ y: -10, boxShadow: "0 25px 50px -12px rgba(0, 0, 0, 0.25)" }}
+            transition={{ type: "spring", stiffness: 300 }}
+          >
+            <motion.div 
+              className="text-4xl mb-6 text-ai-blue-500"
+              whileHover={{ scale: 1.2, rotate: 15 }}
+              transition={{ type: "spring", stiffness: 400 }}
+            >
+              <FaRobot />
+            </motion.div>
+            <h3 className="text-2xl font-bold mb-4 text-ai-dark-800">AI-Powered Matching</h3>
+            <p className="text-ai-dark-600 leading-relaxed">
+              Advanced machine learning algorithms analyze resumes and match candidates with perfect job opportunities automatically
+            </p>
+            <div className="mt-4 flex items-center text-ai-blue-500">
+              <FaCheckCircle className="mr-2" />
+              <span className="text-sm font-medium">95% Match Accuracy</span>
+            </div>
+          </motion.div>
+          
+          <motion.div 
+            className="group bg-white/70 backdrop-blur-sm p-8 rounded-2xl shadow-lg border border-ai-dark-100 h-full"
+            whileHover={{ y: -10, boxShadow: "0 25px 50px -12px rgba(0, 0, 0, 0.25)" }}
+            transition={{ type: "spring", stiffness: 300, delay: 0.1 }}
+          >
+            <motion.div 
+              className="text-4xl mb-6 text-ai-purple-500"
+              whileHover={{ scale: 1.2, rotate: 15 }}
+              transition={{ type: "spring", stiffness: 400 }}
+            >
+              <FaBolt />
+            </motion.div>
+            <h3 className="text-2xl font-bold mb-4 text-ai-dark-800">Lightning Fast</h3>
+            <p className="text-ai-dark-600 leading-relaxed">
+              Instant resume parsing and candidate ranking saves hours of manual screening work every single day
+            </p>
+            <div className="mt-4 flex items-center text-ai-purple-500">
+              <FaCheckCircle className="mr-2" />
+              <span className="text-sm font-medium">10x Faster Processing</span>
+            </div>
+          </motion.div>
+          
+          <motion.div 
+            className="group bg-white/70 backdrop-blur-sm p-8 rounded-2xl shadow-lg border border-ai-dark-100 h-full"
+            whileHover={{ y: -10, boxShadow: "0 25px 50px -12px rgba(0, 0, 0, 0.25)" }}
+            transition={{ type: "spring", stiffness: 300, delay: 0.2 }}
+          >
+            <motion.div 
+              className="text-4xl mb-6 text-ai-teal-500"
+              whileHover={{ scale: 1.2, rotate: 15 }}
+              transition={{ type: "spring", stiffness: 400 }}
+            >
+              <FaChartLine />
+            </motion.div>
+            <h3 className="text-2xl font-bold mb-4 text-ai-dark-800">Smart Analytics</h3>
+            <p className="text-ai-dark-600 leading-relaxed">
+              Get detailed insights, match scores, and data-driven recommendations to make better hiring decisions
+            </p>
+            <div className="mt-4 flex items-center text-ai-teal-500">
+              <FaCheckCircle className="mr-2" />
+              <span className="text-sm font-medium">Real-time Insights</span>
+            </div>
+          </motion.div>
+        </motion.div>
+
+        {/* Additional Features */}
+        <motion.div 
+          className="mt-16 grid md:grid-cols-2 gap-8 max-w-4xl mx-auto"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.8, delay: 1.2 }}
+        >
+          <motion.div 
+            className="flex items-start space-x-4 bg-white/60 backdrop-blur-sm p-6 rounded-xl border border-ai-dark-100"
+            whileHover={{ scale: 1.02, boxShadow: "0 10px 25px -5px rgba(0, 0, 0, 0.1)" }}
+            transition={{ type: "spring", stiffness: 300 }}
+          >
+            <motion.div 
+              className="text-2xl text-ai-blue-500 mt-1"
+              whileHover={{ scale: 1.2, rotate: 10 }}
+            >
+              <FaUsers />
+            </motion.div>
+            <div>
+              <h4 className="font-bold text-lg text-ai-dark-800 mb-2">Precision Targeting</h4>
+              <p className="text-ai-dark-600">Find the perfect candidate match based on skills, experience, and cultural fit</p>
+            </div>
+          </motion.div>
+          
+          <motion.div 
+            className="flex items-start space-x-4 bg-white/60 backdrop-blur-sm p-6 rounded-xl border border-ai-dark-100"
+            whileHover={{ scale: 1.02, boxShadow: "0 10px 25px -5px rgba(0, 0, 0, 0.1)" }}
+            transition={{ type: "spring", stiffness: 300, delay: 0.1 }}
+          >
+            <motion.div 
+              className="text-2xl text-ai-purple-500 mt-1"
+              whileHover={{ scale: 1.2, rotate: 10 }}
+            >
+              <FaLightbulb />
+            </motion.div>
+            <div>
+              <h4 className="font-bold text-lg text-ai-dark-800 mb-2">Smart Insights</h4>
+              <p className="text-ai-dark-600">AI-powered recommendations and market insights for better hiring decisions</p>
+            </div>
+          </motion.div>
+        </motion.div>
+      </div>
 
       {/* Footer */}
-      <footer className="py-8 px-6 border-t border-white/10">
-        <div className="max-w-7xl mx-auto text-center text-gray-400">
-          <p>&copy; 2026 AI SmartHire. Powered by Advanced NLP & Machine Learning.</p>
+      <motion.footer 
+        className="relative bg-white/80 backdrop-blur-md border-t border-ai-dark-100 mt-20 py-8"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.8, delay: 1.4 }}
+      >
+        <div className="container mx-auto px-6 text-center text-ai-dark-600">
+          <motion.div 
+            className="flex items-center justify-center gap-2 mb-2"
+            animate={{ y: [0, -5, 0] }}
+            transition={{ duration: 3, repeat: Infinity }}
+          >
+            <FaBrain className="text-ai-blue-500" />
+            <span>Powered by Advanced AI</span>
+          </motion.div>
+          <p className="text-sm">© 2026 AIRecruit. Transforming recruitment with artificial intelligence</p>
         </div>
-      </footer>
+      </motion.footer>
     </div>
   )
 }

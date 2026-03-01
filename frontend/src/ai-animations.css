@@ -1,0 +1,173 @@
+/* AI-Themed Animations and Effects */
+
+/* Glowing AI Effect */
+@keyframes ai-glow {
+  0%, 100% {
+    box-shadow: 0 0 5px rgba(59, 130, 246, 0.5),
+                0 0 10px rgba(59, 130, 246, 0.3),
+                0 0 15px rgba(59, 130, 246, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 10px rgba(59, 130, 246, 0.8),
+                0 0 20px rgba(59, 130, 246, 0.6),
+                0 0 30px rgba(59, 130, 246, 0.4);
+  }
+}
+
+.ai-glow {
+  animation: ai-glow 2s ease-in-out infinite;
+}
+
+/* Pulse Animation */
+@keyframes ai-pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.05);
+    opacity: 0.9;
+  }
+}
+
+.ai-pulse {
+  animation: ai-pulse 2s ease-in-out infinite;
+}
+
+/* Floating Animation */
+@keyframes ai-float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.ai-float {
+  animation: ai-float 3s ease-in-out infinite;
+}
+
+/* Rotate Animation */
+@keyframes ai-rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.ai-rotate {
+  animation: ai-rotate 20s linear infinite;
+}
+
+/* Shimmer Effect */
+@keyframes ai-shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+.ai-shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.3) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  background-size: 1000px 100%;
+  animation: ai-shimmer 3s infinite;
+}
+
+/* Gradient Animation */
+@keyframes ai-gradient {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.ai-gradient-animate {
+  background-size: 200% 200%;
+  animation: ai-gradient 3s ease infinite;
+}
+
+/* Scale on Hover */
+.ai-scale-hover {
+  transition: transform 0.3s ease;
+}
+
+.ai-scale-hover:hover {
+  transform: scale(1.05);
+}
+
+/* Bounce Animation */
+@keyframes ai-bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-15px);
+  }
+}
+
+.ai-bounce {
+  animation: ai-bounce 2s ease-in-out infinite;
+}
+
+/* Fade In Up */
+@keyframes ai-fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.ai-fade-in-up {
+  animation: ai-fade-in-up 0.6s ease-out;
+}
+
+/* Slide In Right */
+@keyframes ai-slide-in-right {
+  from {
+    opacity: 0;
+    transform: translateX(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.ai-slide-in-right {
+  animation: ai-slide-in-right 0.5s ease-out;
+}
+
+/* Brain Icon Animation */
+@keyframes ai-brain-pulse {
+  0%, 100% {
+    transform: scale(1);
+    filter: brightness(1);
+  }
+  50% {
+    transform: scale(1.1);
+    filter: brightness(1.2);
+  }
+}
+
+.ai-brain-pulse {
+  animation: ai-brain-pulse 2s ease-in-out infinite;
+}
