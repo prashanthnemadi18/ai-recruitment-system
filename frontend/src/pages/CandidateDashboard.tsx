@@ -95,7 +95,7 @@ export default function CandidateDashboard() {
       const formData = new FormData()
       formData.append('resume', file)
 
-      const response = await fetch('http://localhost:5000/api/parse-resume', {
+      const response = await fetch('http://localhost:8081/api/resume/parse', {
         method: 'POST',
         body: formData
       })
@@ -126,9 +126,11 @@ export default function CandidateDashboard() {
   }
 
   const openApplyModal = (jobId: string, jobTitle: string) => {
+    console.log('Opening apply modal for job:', jobId, jobTitle)
     setSelectedJobId(jobId)
     setSelectedJobTitle(jobTitle)
     setShowApplyModal(true)
+    console.log('showApplyModal state set to:', true)
   }
 
   const closeApplyModal = () => {
@@ -310,7 +312,10 @@ export default function CandidateDashboard() {
 
                     <div className="flex items-center lg:items-start">
                       <button
-                        onClick={() => openApplyModal(job.id, job.title)}
+                        onClick={() => {
+                          console.log('Apply Now clicked for job:', job.id, job.title)
+                          openApplyModal(job.id, job.title)
+                        }}
                         className="w-full lg:w-auto px-8 py-3 bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-lg hover:shadow-lg transition font-semibold"
                       >
                         Apply Now
@@ -375,7 +380,7 @@ export default function CandidateDashboard() {
 
       {/* Apply Modal */}
       {showApplyModal && (
-        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4" style={{ zIndex: 9999 }}>
           <div className="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl">
             <div className="sticky top-0 bg-gradient-to-r from-blue-600 to-indigo-600 text-white p-6 rounded-t-2xl">
               <div className="flex justify-between items-center">
