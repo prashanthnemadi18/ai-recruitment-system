@@ -39,7 +39,7 @@ export default function Register() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-ai-dark-50 via-white to-ai-blue-50 flex items-center justify-center px-6 relative overflow-hidden">
+    <div className="min-h-screen bg-gradient-to-br from-ai-dark-50 via-white to-ai-blue-50 flex items-center justify-center px-6 py-12 relative overflow-y-auto">
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <motion.div 
           className="absolute top-16 left-10 w-80 h-80 bg-ai-blue-200 rounded-full mix-blend-multiply filter blur-2xl opacity-25"
@@ -179,7 +179,7 @@ export default function Register() {
         </motion.div>
 
         <motion.div 
-          className="w-full"
+          className="w-full max-h-[90vh] overflow-y-auto"
           initial={{ opacity: 0, x: 50 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.8, delay: 0.3 }}
